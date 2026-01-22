@@ -74,4 +74,9 @@ class User extends Authenticatable implements JWTSubject
     {
         return $this->hasMany(Order::class, 'customer_id');
     }
+
+    public function cards()
+    {
+        return $this->hasMany(Card::class);
+    }
 }
