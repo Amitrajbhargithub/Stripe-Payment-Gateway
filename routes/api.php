@@ -26,10 +26,16 @@ Route::group(['middleware' => ['api', 'auth:api']], function () {
     Route::post('products', [ProductController::class, 'store']);
     Route::get('vendor/onboarding', [PaymentController::class, 'createOnboardingLink']);
     Route::get('vendor/status', [PaymentController::class, 'checkVendorStatus']);
-    
+
     // Customer
     Route::post('payment/checkout', [PaymentController::class, 'checkout']);
     Route::post('payment/confirm', [PaymentController::class, 'confirmPayment']);
+
+    // Card Management
+    Route::post('cards/add', [PaymentController::class, 'addCard']);
+    Route::get('cards', [PaymentController::class, 'listCards']);
+    Route::post('cards/set-default', [PaymentController::class, 'setDefaultCard']);
+    Route::delete('cards/{card_id}', [PaymentController::class, 'deleteCard']);
 });
 
 Route::get('vendor/onboarding/return', [PaymentController::class, 'onboardingReturn'])->name('onboarding.return');
